@@ -270,7 +270,7 @@ class MainActivity : ComponentActivity() {
     }
     saveLocal()
 }) {
-    Text(if (film.id.toString() in todo) "✓ Da vedere" else "＋ Da vedere")
+    Text(if (film.id.toString() in todo) "✓ Da vedere" else "＋ Da vedere")} 
 }
                                     
 
