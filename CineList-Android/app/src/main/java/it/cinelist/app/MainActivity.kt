@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
                 scope.launch {
                     try {
                         val detailed = withContext(Dispatchers.IO) {
-                            val url = val url = "https://api.watchmode.com/v1/title/${film.id}/details/?apiKey=${enc(key)}&language=it"
+                            val url = "https://api.watchmode.com/v1/title/${film.id}/details/?apiKey=${enc(key)}&language=it"
                             client.newCall(Request.Builder().url(url).build()).execute().use { response ->
                                 val body = response.body?.string().orEmpty()
                                 if (!response.isSuccessful) {
