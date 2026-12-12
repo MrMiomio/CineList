@@ -172,7 +172,7 @@ class MainActivity : ComponentActivity() {
                     Column(
                         Modifier.fillMaxSize().padding(16.dp)
                     ) {
-                        Text(
+                        Text
                             Row(
     modifier = Modifier.fillMaxWidth(),
     verticalAlignment = Alignment.CenterVertically,
@@ -191,7 +191,7 @@ class MainActivity : ComponentActivity() {
         Text("⌂ Home", color = Gold, fontWeight = FontWeight.Bold)
     }
 }
-                        )
+                        
                         Text("Il tuo cinema personale", color = Muted)
                         Spacer(Modifier.height(12.dp))
 
