@@ -36,7 +36,6 @@ jobs:
 
       - name: Estrai il progetto se necessario
         run: |
-          run: |
           if [ ! -d "CineList-Android/app" ]; then
             unzip -o CineList-Android-progetto.zip -d project
             cp -r project/CineList-Android .
