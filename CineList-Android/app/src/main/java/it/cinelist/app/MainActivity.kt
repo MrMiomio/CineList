@@ -260,15 +260,19 @@ class MainActivity : ComponentActivity() {
                                             saveLocal()
                                         }) {
                                             Text("◉ Già visto")
-                                        }
                                         OutlinedButton(onClick = {
-                                            todo = todo + film.id.toString()
-                                            watched = watched - film.id.toString()
-                                            saveLocal()
-                                        }) {
-                                            Text("＋ Da vedere")
-                                        }
-                                    }
+    val id = film.id.toString()
+    if (id in todo) {
+        todo = todo - id
+    } else {
+        todo = todo + id
+        watched = watched - id
+    }
+    saveLocal()
+}) {
+    Text(if (film.id.toString() in todo) "✓ Da vedere" else "＋ Da vedere")
+}
+                                    
 
                                     val rating = ratings.split("|")
                                         .firstOrNull { it.startsWith("${film.id}:") }
