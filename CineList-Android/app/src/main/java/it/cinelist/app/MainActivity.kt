@@ -172,7 +172,7 @@ class MainActivity : ComponentActivity() {
                     Column(
                         Modifier.fillMaxSize().padding(16.dp)
                     ) {
-                        Text
+                    
                             Row(
     modifier = Modifier.fillMaxWidth(),
     verticalAlignment = Alignment.CenterVertically,
