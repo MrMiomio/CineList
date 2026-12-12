@@ -259,7 +259,7 @@ class MainActivity : ComponentActivity() {
                                             todo = todo - film.id.toString()
                                             saveLocal()
                                         }) {
-                                            Text("◉ Già visto")
+                                            Text("◉ Già visto")} 
                                         OutlinedButton(onClick = {
     val id = film.id.toString()
     if (id in todo) {
