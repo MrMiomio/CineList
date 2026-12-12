@@ -371,7 +371,7 @@ class MainActivity : ComponentActivity() {
                                                                         o.optString("image_url", "")
                                                                     )
                                                                 }
-                                                            }
+                                                            
                                                     }
                                                     films = found
                                                     status = if (found.isEmpty()) {
