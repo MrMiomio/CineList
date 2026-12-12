@@ -23,7 +23,7 @@ jobs:
           java-version: '17'
 
       - name: Configura Android
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Configura Gradle
         uses: gradle/actions/setup-gradle@v4
