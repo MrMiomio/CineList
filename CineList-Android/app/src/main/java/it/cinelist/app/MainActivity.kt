@@ -349,28 +349,29 @@ Button(
                 status = "Ricerca in corso…"
                 try {
                     val found = withContext(Dispatchers.IO) {
-                        val url = "https://api.watchmode.com/v1/search/?apiKey=${enc(key)}&search_field=name&search_value=${enc(query.trim())}&types=movie"
+                        val url = "https://api.watchmode.com/v1/autocomplete-search/?apiKey=${enc(key)}&search_value=${enc(query.trim())}&search_type=3"
 
-                        val basicFilms = client.newCall(
-                            Request.Builder().url(url).build()
-                        ).execute().use { response ->
-                            val body = response.body?.string().orEmpty()
-                            if (!response.isSuccessful) {
-                                error("Watchmode ${response.code}: controlla chiave e piano.")
-                            }
-                            val arr = JSONObject(body).optJSONArray("title_results") ?: JSONArray()
+val basicFilms = client.newCall(
+    Request.Builder().url(url).build()
+).execute().use { response ->
+    val body = response.body?.string().orEmpty()
+    if (!response.isSuccessful) {
+        error("Watchmode ${response.code}: controlla chiave e piano.")
+    }
 
-                            (0 until arr.length()).mapNotNull { n ->
-                                val o = arr.optJSONObject(n) ?: return@mapNotNull null
-                                Film(
-                                    o.optInt("id"),
-                                    o.optString("name", "Film"),
-                                    o.optString("year", ""),
-                                    o.optString("plot_overview", ""),
-                                    o.optString("image_url", "")
-                                )
-                            }
-                        }
+    val arr = JSONObject(body).optJSONArray("results") ?: JSONArray()
+
+    (0 until arr.length()).mapNotNull { n ->
+        val o = arr.optJSONObject(n) ?: return@mapNotNull null
+        Film(
+            o.optInt("id"),
+            o.optString("name", "Film"),
+            o.optString("year", ""),
+            "",
+            o.optString("image_url", "")
+        )
+    }
+}
 
                         basicFilms.map { film ->
                             try {
