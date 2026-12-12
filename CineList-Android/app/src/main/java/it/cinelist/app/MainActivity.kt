@@ -380,7 +380,7 @@ Button(
                                         if (!response.isSuccessful) return@use film
                                         val detail = JSONObject(response.body?.string().orEmpty())
                                         film.copy(
-                                            plot = detail.optString("plot_overview").ifBlank { film.plot },
+                                            title = detail.optString("title").ifBlank { film.title },
                                             poster = detail.optString("poster")
                                                 .ifBlank { detail.optString("image_url") }
                                                 .ifBlank { film.poster }
