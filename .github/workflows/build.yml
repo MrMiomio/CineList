@@ -1,4 +1,3 @@
-
 name: Crea APK CineList
 
 on:
@@ -8,6 +7,9 @@ on:
       - 'CineList-Android-progetto.zip'
       - '.github/workflows/build.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,6 +17,8 @@ jobs:
     steps:
       - name: Scarica il progetto
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Configura Java
         uses: actions/setup-java@v4
@@ -30,14 +34,26 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Estrai e compila CineList
+      - name: Estrai il progetto
         run: |
           unzip -o CineList-Android-progetto.zip -d project
-          cd project/CineList-Android
+          cp -r project/CineList-Android ./CineList-Android
+
+      - name: Pubblica i sorgenti
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CineList-Android
+          git commit -m "Estrai sorgenti CineList" || true
+          git push
+
+      - name: Compila CineList
+        run: |
+          cd CineList-Android
           gradle --no-daemon assembleDebug
 
       - name: Salva APK
         uses: actions/upload-artifact@v4
         with:
           name: CineList-APK
-          path: project/CineList-Android/app/build/outputs/apk/debug/*.apk
+          path: CineList-Android/app/build/outputs/apk/debug/*.apk
