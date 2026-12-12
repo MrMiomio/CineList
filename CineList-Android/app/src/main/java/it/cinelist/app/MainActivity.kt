@@ -470,9 +470,9 @@ if (busy) {
                                                 )
                                                 Text(film.year, color = Muted, fontSize = 12.sp)
                                                 Text(
-                                                    "Tocca per aprire i dettagli",
-                                                    color = Color.White,
-                                                    fontSize = 12.sp
+                                                    film.plot.ifBlank { "Trama non disponibile" },
+    color = Color.White,
+    fontSize = 12.sp
                                                 )
                                                 if (film.id.toString() in watched) {
                                                     Text("◉ Già visto", color = Gold)
