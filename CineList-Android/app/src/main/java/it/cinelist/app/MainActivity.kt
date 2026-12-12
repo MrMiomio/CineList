@@ -374,7 +374,7 @@ Button(
 
                         basicFilms.map { film ->
                             try {
-                                val detailUrl = "https://api.watchmode.com/v1/title/${film.id}/details/?apiKey=${enc(key)}"
+                                val detailUrl = "https://api.watchmode.com/v1/title/${film.id}/details/?apiKey=${enc(key)}&language=it"
                                 client.newCall(Request.Builder().url(detailUrl).build())
                                     .execute().use { response ->
                                         if (!response.isSuccessful) return@use film
