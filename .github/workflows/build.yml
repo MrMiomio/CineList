@@ -1,0 +1,43 @@
+
+name: Crea APK CineList
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'CineList-Android-progetto.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica il progetto
+        uses: actions/checkout@v4
+
+      - name: Configura Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configura Android
+        uses: android-actions/setup-android@v3
+
+      - name: Configura Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Estrai e compila CineList
+        run: |
+          unzip -o CineList-Android-progetto.zip -d project
+          cd project/CineList-Android
+          gradle --no-daemon assembleDebug
+
+      - name: Salva APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CineList-APK
+          path: project/CineList-Android/app/build/outputs/apk/debug/*.apk
