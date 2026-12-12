@@ -173,10 +173,24 @@ class MainActivity : ComponentActivity() {
                         Modifier.fillMaxSize().padding(16.dp)
                     ) {
                         Text(
-                            "CineList",
-                            color = Gold,
-                            fontSize = 32.sp,
-                            fontWeight = FontWeight.Bold
+                            Row(
+    modifier = Modifier.fillMaxWidth(),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.SpaceBetween
+) {
+    Text(
+        "CineList",
+        color = Gold,
+        fontSize = 32.sp,
+        fontWeight = FontWeight.Bold
+    )
+    TextButton(onClick = {
+        selectedFilm = null
+        tab = 0
+    }) {
+        Text("⌂ Home", color = Gold, fontWeight = FontWeight.Bold)
+    }
+}
                         )
                         Text("Il tuo cinema personale", color = Muted)
                         Spacer(Modifier.height(12.dp))
