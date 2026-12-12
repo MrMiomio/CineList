@@ -349,30 +349,7 @@ class MainActivity : ComponentActivity() {
                                                 busy = true
                                                 status = "Ricerca in corso…"
                                                 try {
-                                                    val found = withContext(Dispatchers.IO) {
-                                                        val url = "https://api.watchmode.com/v1/search/?apiKey=${enc(key)}&search_field=name&search_value=${enc(query.trim())}&types=movie"
-                                                        client.newCall(Request.Builder().url(url).build())
-                                                            .execute().use { response ->
-                                                                val body = response.body?.string().orEmpty()
-                                                                if (!response.isSuccessful) {
-                                                                    error("Watchmode ${response.code}: controlla chiave e piano.")
-                                                                }
-                                                                val arr = JSONObject(body)
-                                                                    .optJSONArray("title_results") ?: JSONArray()
-
-                                                                (0 until arr.length()).mapNotNull { n ->
-                                                                    val o = arr.optJSONObject(n)
-                                                                        ?: return@mapNotNull null
-                                                                    Film(
-                                                                        o.optInt("id"),
-                                                                        o.optString("name", "Film"),
-                                                                        o.optString("year", ""),
-                                                                        o.optString("plot_overview", "Apri per caricare la trama."),
-                                                                        o.optString("image_url", "")
-                                                                    )
-                                                                }
-                                                            
-                                                    }
+                                                    
                                                     films = found
                                                     status = if (found.isEmpty()) {
                                                         "Nessun risultato."
@@ -395,6 +372,51 @@ class MainActivity : ComponentActivity() {
                                 if (busy) {
                                     LinearProgressIndicator(Modifier.fillMaxWidth())
                                 }
+                                val found = withContext(Dispatchers.IO) {
+    val url = "https://api.watchmode.com/v1/search/?apiKey=${enc(key)}&search_field=name&search_value=${enc(query.trim())}&types=movie"
+
+    val basicFilms = client.newCall(
+        Request.Builder().url(url).build()
+    ).execute().use { response ->
+        val body = response.body?.string().orEmpty()
+        if (!response.isSuccessful) {
+            error("Watchmode ${response.code}: controlla chiave e piano.")
+        }
+
+        val arr = JSONObject(body).optJSONArray("title_results") ?: JSONArray()
+
+        (0 until arr.length()).mapNotNull { n ->
+            val o = arr.optJSONObject(n) ?: return@mapNotNull null
+            Film(
+                o.optInt("id"),
+                o.optString("name", "Film"),
+                o.optString("year", ""),
+                o.optString("plot_overview", ""),
+                o.optString("image_url", "")
+            )
+        }
+    }
+
+    basicFilms.map { film ->
+        try {
+            val detailUrl = "https://api.watchmode.com/v1/title/${film.id}/details/?apiKey=${enc(key)}"
+            client.newCall(Request.Builder().url(detailUrl).build())
+                .execute().use { response ->
+                    if (!response.isSuccessful) return@use film
+
+                    val detail = JSONObject(response.body?.string().orEmpty())
+                    film.copy(
+                        plot = detail.optString("plot_overview").ifBlank { film.plot },
+                        poster = detail.optString("poster")
+                            .ifBlank { detail.optString("image_url") }
+                            .ifBlank { film.poster }
+                    )
+                }
+        } catch (e: Exception) {
+            film
+        }
+    }
+}
                                 Text(status, color = Muted, fontSize = 12.sp)
                             }
 
