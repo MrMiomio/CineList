@@ -34,10 +34,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Estrai il progetto
+      - name: Estrai il progetto se necessario
         run: |
-          unzip -o CineList-Android-progetto.zip -d project
-          cp -r project/CineList-Android ./CineList-Android
+          run: |
+          if [ ! -d "CineList-Android/app" ]; then
+            unzip -o CineList-Android-progetto.zip -d project
+            cp -r project/CineList-Android .
+          fi
 
       - name: Pubblica i sorgenti
         run: |
